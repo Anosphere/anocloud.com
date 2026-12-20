@@ -1,0 +1,758 @@
+<!doctype html>
+<!--
+  anocloud.com, the public page of the anoSphere: what the anoSphere is, what is in the
+  wallet, and how to join. The wallet itself is only ever at https://wallet.anocloud.com.
+  One file: it runs no script and loads nothing from another server. The wallet screens on
+  this page are drawings with made-up content.
+  This file is public/index.html of https://github.com/Anosphere/anocloud.com.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anoSphere · A free, peer-owned internet for humans and AI</title>
+<style>
+:root{
+  --logo:url("data:image/png;base64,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");
+  --ink:#0a1020; --text:#161a22; --body:#3b4353; --muted:#5a6272; --faint:#8b93a4;
+  --line:#e3e7ef; --bg:#ffffff; --soft:#f5f7fb;
+  --azure:#005cbb; --azure-2:#1a73e8; --azure-50:#eff5ff; --azure-100:#d7e3ff; --azure-200:#abc7ff;
+  --green:#0b7a4b; --green-bg:#e4f6ec; --amber:#8a5300; --amber-bg:#fff1d0;
+  --shadow:0 1px 2px rgba(10,16,32,.05), 0 18px 40px -20px rgba(10,16,32,.22);
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai","Sukhumvit Set",Thonburi,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:-.14em}
+.logo{display:inline-block;background:var(--logo) center/contain no-repeat;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:999px;font-weight:620;font-size:16.5px;text-decoration:none;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--azure);color:#fff;box-shadow:0 1px 2px rgba(0,60,140,.35),0 10px 22px -10px rgba(0,92,187,.75)}
+.btn.primary:hover{background:#0a68cc}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid #d5dae5}
+.btn.small{height:40px;padding:0 17px;font-size:14.5px}
+.btn .short{display:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(10,16,32,.07)}
+.bar{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:720;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand .logo{width:30px;height:30px}
+.links{display:flex;gap:28px;margin-left:14px}
+.links a{color:#3a4252;text-decoration:none;font-size:15px;font-weight:520}
+.links a:hover{color:var(--azure)}
+.right{margin-left:auto;display:flex;align-items:center;gap:12px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 64px;background:
+  radial-gradient(880px 520px at 86% 10%,rgba(171,199,255,.58),transparent 62%),
+  radial-gradient(680px 420px at -4% -6%,rgba(215,227,255,.62),transparent 60%),#fff}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 11px;border:1px solid #d9dfeb;border-radius:999px;background:rgba(255,255,255,.75);font-size:13.5px;font-weight:620;color:#2a3242}
+.dot{width:8px;height:8px;border-radius:50%;background:#12a05c;box-shadow:0 0 0 4px rgba(18,160,92,.18)}
+h1{font-size:clamp(2.35rem,4.3vw,3.6rem);line-height:1.06;letter-spacing:-.036em;font-weight:760;color:var(--ink);margin:22px 0 22px;text-wrap:balance}
+h1 .l{display:block;white-space:nowrap}
+.nb{white-space:nowrap}
+.grad{background:linear-gradient(92deg,#005cbb 0%,#2a7bf0 48%,#12a9c4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.08rem,1.5vw,1.26rem);line-height:1.58;color:var(--body);max-width:33em;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.addr{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.addr b{color:var(--text);font-weight:650}
+.addr .i{color:#12a05c;font-size:15px}
+
+.art{position:relative;height:650px;display:grid;place-items:center}
+.tri{position:absolute;left:50%;top:50%;width:660px;height:660px;fill:none;stroke:currentColor;stroke-width:.5;stroke-linejoin:round}
+.tri.a{transform:translate(-50%,-48%) rotate(-9deg);color:rgba(0,92,187,.22)}
+.tri.b{transform:translate(-50%,-46%) rotate(13deg) scale(.8);color:rgba(18,169,196,.26)}
+.phone{--k:.7231;position:relative;width:302px;height:616px;border-radius:50px;background:#0a1020;padding:10px;box-shadow:0 2px 4px rgba(10,16,32,.12),0 60px 90px -36px rgba(0,60,140,.55),inset 0 0 0 1.5px #303a58}
+.screen{position:relative;height:100%;border-radius:40px;background:#faf9fd;overflow:hidden;display:flex;flex-direction:column;color:#1a1b1f}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:88px;height:25px;border-radius:20px;background:#0a1020}
+.status{display:flex;justify-content:space-between;align-items:center;padding:15px 26px 0;font-size:13px;font-weight:650;height:44px}
+.status .sig{display:flex;gap:4px;align-items:flex-end}
+.status .sig i{display:block;width:3.5px;border-radius:1px;background:#1a1b1f}
+.status .sig i:nth-child(1){height:5px}.status .sig i:nth-child(2){height:7px}.status .sig i:nth-child(3){height:9px}.status .sig i:nth-child(4){height:11px}
+.url{margin:6px 12px 0;height:34px;border-radius:12px;background:#eceef5;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:560;color:#2a3242}
+.url .i{font-size:11px;color:#5a6272}
+/* The wallet's Home page, drawn with the wallet's own sizes for a phone 390 px wide (home.page.ts, app.css) and then made smaller to fit this phone's screen (--k). */
+.wview{position:relative;flex:1;overflow:hidden}
+.wpage{width:390px;zoom:var(--k);font-size:14px;line-height:20px;color:#1a1b1f}
+.wbar{height:56px;display:flex;align-items:center;padding:0 8px 0 16px}
+.wmenu{font-size:24px;margin-right:18px}
+.wbrand{font-size:18px;font-weight:500}
+.wwho{margin-left:auto;margin-right:8px;opacity:.85}
+.wlock{font-weight:500;color:#005cbb;padding:0 12px}
+.wmain{padding:16px}
+.wgreet{display:flex;align-items:center;gap:16px;margin:8px 0 16px}
+.whello{font-size:24px;font-weight:500;line-height:1.3}
+.wav{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:#d7e3ff;color:#00458f;font-size:18px}
+.wav.big{width:56px;height:56px;font-size:25px}
+.wav.g1{background:linear-gradient(135deg,#f6b26b,#d9534f);color:#fff}
+.wav.g2{background:linear-gradient(135deg,#8fd18f,#2e8b57);color:#fff}
+.wav.g3{background:linear-gradient(135deg,#c3b1e8,#7e57c2);color:#fff}
+.wlists{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.wlist{padding-bottom:4px;border:1px solid #c4c6d0;border-radius:16px;overflow:hidden}
+.whead{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
+.whead b{font-size:16px;font-weight:500}
+.wcount{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#005cbb;color:#fff;font-size:12px;font-weight:500}
+.wall{margin-left:auto;font-size:13px;color:#005cbb}
+.wrow{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.wrow.high{align-items:flex-start}
+.wtexts{flex:1;min-width:0;display:flex;flex-direction:column}
+.wtitle{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtitle.whole{font-weight:400;white-space:normal}
+.wline{font-size:13px;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wmeta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;align-self:flex-start;margin-top:4px}
+.wwhen{font-size:12px;color:#44474e}
+.wdot{flex:none;width:10px;height:10px;border-radius:50%;background:#005cbb}
+.wrow.high>.wdot{margin-top:6px}
+.wrow.fresh .wtitle{font-weight:700}
+.wrow.fresh .wline{color:#1a1b1f}
+.wdisc{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:#e8e7ec;color:#44474e;font-size:21px}
+.homebar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:104px;height:4.5px;border-radius:3px;background:#1a1b1f}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:9px 15px 9px 9px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(10,16,32,.06),0 18px 34px -16px rgba(10,16,32,.3);font-size:14.5px;font-weight:640;color:var(--ink);white-space:nowrap}
+.chip span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--azure-50);color:var(--azure);font-size:16px}
+/* Each label hangs on the phone's edge and covers its frame only, never what the screen shows. */
+.chip.c1{right:calc(50% + 136px);top:112px}
+.chip.c2{left:calc(50% + 136px);top:286px}
+.chip.c3{right:calc(50% + 136px);bottom:118px}
+@media (min-width:1041px) and (max-width:1228px){.art{transform:translateX(-20px) scale(.9)}}
+
+/* sections */
+section.block{padding:100px 0}
+.head{max-width:760px;margin-bottom:46px}
+.eyebrow{color:var(--azure);font-weight:660;font-size:14.5px;letter-spacing:.005em;margin-bottom:12px}
+h2{font-size:clamp(1.85rem,3.5vw,2.85rem);line-height:1.1;letter-spacing:-.027em;word-spacing:.04em;font-weight:740;color:var(--ink);text-wrap:balance}
+.sub{margin-top:16px;font-size:18.5px;line-height:1.58;color:var(--muted);text-wrap:pretty}
+h3{font-size:19px;line-height:1.3;font-weight:680;letter-spacing:-.012em;color:var(--ink)}
+.ico{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:13px;background:var(--azure-50);color:var(--azure);font-size:21px}
+
+/* what it is: two boxes side by side, one on the anoSphere and one on anos. Each says what the
+   thing is, and has two facts under its words. */
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.def{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:36px 38px 34px;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 1px 2px rgba(10,16,32,.04)}
+.def-h{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.def-h h3{font-size:clamp(1.3rem,1.9vw,1.5rem);letter-spacing:-.02em}
+.def-say{margin-bottom:28px;font-size:17px;line-height:1.6;color:var(--body);text-wrap:pretty}
+.def-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:start;padding-top:24px;border-top:1px solid var(--line)}
+.def-facts div{padding-right:20px}
+.def-facts div+div{padding:0 0 0 26px;border-left:1px solid var(--line)}
+.def-facts b{display:block;font-size:25px;line-height:1.15;font-weight:740;letter-spacing:-.025em;color:var(--ink)}
+.def-facts span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--muted);text-wrap:balance}
+
+/* in the wallet: three large boxes (Keepers, anoTools, Joy), then five small ones */
+.tint{background:var(--soft)}
+.feats{display:grid;gap:20px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:52px;align-items:center;padding:40px 40px 40px 48px;border:1px solid var(--line);border-radius:30px;background:#fff;box-shadow:0 1px 2px rgba(10,16,32,.04)}
+/* The second large box has its drawing at the left. */
+.feat.flip{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);padding:40px 48px 40px 40px}
+.feat.flip .feat-words{order:2}
+.feat-name{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.feat-name .ico{width:42px;height:42px;border-radius:12px;font-size:20px}
+.feat-line{font-size:clamp(1.65rem,2.6vw,2.15rem);line-height:1.13;letter-spacing:-.027em;font-weight:740;color:var(--ink);text-wrap:balance}
+.feat-say{margin-top:16px;max-width:31em;font-size:17px;line-height:1.6;color:var(--body);text-wrap:pretty}
+.feat-points{list-style:none;display:grid;gap:11px;margin:22px 0 0;padding:0}
+.feat-points li{display:flex;align-items:flex-start;gap:11px;font-size:15.5px;line-height:1.45;font-weight:500;color:var(--text)}
+.feat-points .i{width:22px;height:22px;padding:5px;border-radius:50%;background:var(--green-bg);color:var(--green);stroke-width:3.2}
+
+/* The drawings of the three large boxes. Each stands on a tinted ground, as a panel of the wallet. */
+.feat-art{position:relative;padding:26px;border-radius:24px;background:linear-gradient(155deg,#e7f0ff 0%,#f2f6ff 50%,#e3f4f8 100%)}
+.shot{padding:16px;border:1px solid #dde3ee;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(10,16,32,.05),0 22px 40px -24px rgba(10,16,32,.32);font-size:14px;line-height:1.42;color:var(--text)}
+.shot-h{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:15px;font-weight:660;color:var(--ink)}
+.shot-h>.i{font-size:17px;color:var(--muted)}
+.shot-talk{display:flex;flex-direction:column;gap:9px}
+.say-me,.say-joy{padding:9px 14px;border-radius:18px}
+.say-me{align-self:flex-end;max-width:86%;background:var(--azure);color:#fff;border-bottom-right-radius:6px}
+.say-joy{align-self:flex-start;max-width:92%;background:#eef1f7;border-bottom-left-radius:6px}
+
+/* Keepers: the page "Your keepers" after a search, with six photos found. The photos are
+   drawn, each a small picture of shapes and colours: the page loads no file. */
+.kv-find{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border:1px solid #c9d0de;border-radius:14px;font-size:14.5px}
+.kv-find>.i{font-size:16px;color:var(--muted)}
+.kv-find span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv-find b{display:inline-flex;align-items:center;flex:none;margin-left:auto;padding:7px 15px;border-radius:999px;background:var(--azure);color:#fff;font-size:13.5px;line-height:1.42;font-weight:640}
+.kv-find b .i{display:none}
+.kv-find b em{font-style:normal}
+.kv-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.kv-pics svg{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px}
+.kv-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:13.5px;font-weight:620;color:var(--azure);white-space:nowrap}
+.kv-more b{padding:6px 14px;border:1px solid #c4c6d0;border-radius:999px;font-weight:620}
+.kv-more span{padding:6px 10px}
+
+/* anoTools: the tool maker with one tool asked for and made, over the anoTools screen. */
+.tv{display:grid;gap:14px}
+.tv-tabs{display:flex;margin:-2px -16px 14px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:620;color:var(--muted)}
+.tv-tabs span{margin-bottom:-1px;padding:7px 16px 9px;border-bottom:2px solid transparent}
+.tv-tabs .tv-now{color:var(--azure);border-bottom-color:var(--azure)}
+.tv-try{align-self:flex-start;padding:6px 15px;border:1px solid #c4c6d0;border-radius:999px;color:var(--azure);font-size:13.5px;font-weight:620}
+.tv-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px}
+.tv-tool{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;font-size:12px;line-height:1.3;font-weight:560;color:var(--body);text-align:center}
+.tv-tool span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;color:#fff;font-size:23px}
+.tv-tool .tv-plus{border-radius:50%;border:2px solid #b3bccd;color:var(--muted)}
+
+/* Joy: her chat with one question answered, and a card of what she remembers about the person. */
+.jv{display:grid}
+.jv-disc{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--azure-100);color:var(--azure);font-size:15px}
+.jv-btns{display:flex;align-items:center;gap:4px;margin-left:auto;font-size:13px;font-weight:620;color:var(--azure)}
+.jv-btns span{padding:5px 8px}
+.jv-btns b{padding:5px 12px;border:1px solid #c4c6d0;border-radius:999px;font-weight:620}
+.jv-box{display:flex;align-items:center;gap:10px;margin-top:14px}
+.jv-box>.i{font-size:19px;color:var(--muted)}
+.jv-box span{flex:1;min-width:0;padding:9px 14px;border:1px solid #c9d0de;border-radius:12px;color:var(--faint)}
+.jv-box b{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--azure-100);color:#00458f;font-size:17px}
+.jv-mem{position:relative;z-index:2;justify-self:end;width:min(300px,84%);margin:-12px -12px 0 0;padding:13px 16px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(10,16,32,.06),0 18px 34px -16px rgba(10,16,32,.3);font-size:13px;line-height:1.45;color:var(--body)}
+.jv-mem b{display:block;margin-bottom:5px;font-size:13.5px;font-weight:660;color:var(--ink)}
+.jv-mem small{display:block;margin-top:7px;font-size:12px;color:var(--faint)}
+
+/* The five small boxes, under a line with a few words. */
+.also{display:flex;align-items:center;gap:18px;margin:60px 0 22px;font-size:15px;font-weight:680;letter-spacing:.005em;color:var(--ink)}
+.also::after{content:"";flex:1;border-top:1px solid #d7dde9}
+.minis{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.mini{display:grid;grid-column:span 4;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:24px 24px 26px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(10,16,32,.04)}
+.mini.wide{grid-column:span 6}
+.mini-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mini-h .ico{width:38px;height:38px;border-radius:11px;font-size:18px}
+.mini-h h3{font-size:18px}
+.mini p{font-size:15px;line-height:1.58;color:var(--muted)}
+/* The one line that each small box opens with, as the large boxes have one. */
+.mini p.mini-line{margin-bottom:7px;font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.014em;color:var(--ink);text-wrap:balance}
+/* The six small boxes under "Coming soon": things that are not in the wallet yet. They are
+   the small boxes above them with a dashed edge and no white ground. */
+.soon .mini{border-style:dashed;border-color:#c3ccdc;background:transparent;box-shadow:none}
+.soon .ico{background:#fff;border:1px solid var(--line)}
+
+/* how it is built */
+.dark{color:#fff;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(26,115,232,.34),transparent 60%),
+  radial-gradient(760px 520px at 104% 108%,rgba(18,169,196,.2),transparent 60%),#0a1020}
+.dark .eyebrow{color:#8fb8ff}
+.dark h2,.dark h3{color:#fff}
+.dark .sub{color:#b6bfd2}
+.nodes{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+/* The dashed line runs from the first part's icon to the last part's icon. */
+.nodes::before{content:"";position:absolute;left:48px;right:calc((100% - 54px)/4 - 48px);top:49px;border-top:1.5px dashed rgba(255,255,255,.22)}
+.node{position:relative;padding:26px 24px;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11)}
+.node.you{background:linear-gradient(160deg,rgba(26,115,232,.34),rgba(26,115,232,.1));border-color:rgba(143,184,255,.42)}
+.node .ico{background:#18233f;color:#a9c8ff;box-shadow:0 0 0 6px #0f1830}
+.node.you .ico{background:#1a73e8;color:#fff;box-shadow:0 0 0 6px #122a55}
+.node h3{margin:20px 0 8px}
+.node p{font-size:15px;line-height:1.56;color:#b6bfd2}
+.more{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn.white{background:#fff;color:var(--ink)}
+.btn.glass{color:#fff;border:1px solid rgba(255,255,255,.3)}
+
+/* join */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.steps::before{content:"";position:absolute;left:22px;right:calc((100% - 84px)/4 - 22px);top:21px;border-top:1.5px solid var(--line)}
+.step{position:relative;counter-increment:s}
+.step::before{content:counter(s);position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--azure);color:#fff;font-weight:720;font-size:17px;box-shadow:0 0 0 7px #fff}
+.step h3{margin:22px 0 8px}
+.step p{font-size:15.5px;line-height:1.56;color:var(--muted)}
+.go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:60px;padding:44px 48px;border-radius:30px;color:#fff;background:linear-gradient(118deg,#00458f 0%,#005cbb 42%,#1a7ae8 100%);box-shadow:0 30px 60px -30px rgba(0,60,140,.6)}
+.go h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;letter-spacing:-.025em;color:#fff;font-weight:730}
+.go p{margin-top:10px;font-size:16.5px;color:rgba(255,255,255,.86);max-width:32em}
+.go .btn{position:relative;z-index:1}
+.go .tri{left:auto;right:-150px;top:50%;width:520px;height:520px;transform:translateY(-50%) rotate(16deg);color:rgba(255,255,255,.18);stroke-width:.6}
+
+/* foot */
+footer{border-top:1px solid var(--line);padding:52px 0 40px;font-size:14.5px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px}
+.foot .brand{font-size:18px;margin-bottom:14px}
+.foot .brand .logo{width:28px;height:28px}
+.foot p{max-width:27em;line-height:1.55}
+.foot h4{margin:4px 0 12px;font-size:13.5px;font-weight:680;color:var(--ink);letter-spacing:.01em}
+.foot a:not(.brand){display:block;text-decoration:none;color:var(--muted);padding:4px 0}
+.foot a:not(.brand):hover{color:var(--azure)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--faint)}
+
+/* a tablet */
+@media (max-width:1040px){
+  .links{display:none}
+  h1{font-size:clamp(2.6rem,6vw,3.4rem)}
+  .hero-grid{grid-template-columns:1fr;gap:8px}
+  .art{height:auto;max-width:560px;margin:0 auto;width:100%;display:flex;flex-direction:column-reverse;align-items:center;gap:26px;padding:40px 0 12px}
+  .chips{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .chip,.chip.c1,.chip.c2,.chip.c3{position:static}
+  .tri.a{transform:translate(-50%,-41%) rotate(-9deg)}
+  .tri.b{transform:translate(-50%,-39%) rotate(13deg) scale(.8)}
+  .defs{grid-template-columns:minmax(0,1fr)}
+  .def-say{max-width:38em}
+  .feat,.feat.flip{grid-template-columns:minmax(0,1fr);gap:30px;padding:34px}
+  .feat.flip .feat-words{order:0}
+  .feat-say{max-width:36em}
+  .feat-art{width:100%;max-width:600px;margin:0 auto}
+  .mini,.mini.wide{grid-column:span 6}
+  .mini.t-dao{grid-column:span 12}
+  .nodes{grid-template-columns:repeat(2,1fr)}
+  .nodes::before{display:none}
+  .node .ico,.node.you .ico{box-shadow:none}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .steps::before{display:none}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:span 2}
+}
+/* a phone */
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .wrap{padding:0 20px}
+  .bar{height:60px;gap:10px}
+  .top .brand{font-size:17px;gap:7px}
+  .top .brand .logo{width:27px;height:27px}
+  .right{gap:6px}
+  .right .btn{height:36px;padding:0 12px;font-size:13.5px}
+  .hero{padding:36px 0 40px}
+  h1{margin:18px 0 18px;font-size:min(2.35rem,9.2vw)}
+  .cta{margin-top:26px}
+  .cta .btn{flex:1 1 auto}
+  .art{padding:34px 0 4px;gap:22px}
+  .phone{--k:.6769;width:284px;height:580px}
+  .tri{width:560px;height:560px}
+  .chips{gap:6px}
+  .chip{font-size:12.5px;padding:6px 11px;border-radius:999px;box-shadow:0 1px 2px rgba(10,16,32,.06)}
+  .chip span{display:none}
+  section.block{padding:68px 0}
+  .head{margin-bottom:32px}
+  .sub{font-size:17px}
+  .defs{gap:14px}
+  .def{padding:24px 22px 22px;border-radius:24px}
+  .def-h{margin-bottom:14px}
+  .def-say{margin-bottom:22px;font-size:16.5px}
+  .def-facts{padding-top:20px}
+  .def-facts div{padding-right:14px}
+  .def-facts div+div{padding-left:18px}
+  .def-facts b{font-size:22px}
+  .feats{gap:14px}
+  .feat,.feat.flip{gap:22px;padding:24px 20px 20px;border-radius:24px}
+  .feat-name{margin-bottom:16px}
+  .feat-say{font-size:16.5px}
+  .feat-art{padding:10px;border-radius:18px}
+  .shot{padding:12px;border-radius:15px}
+  .tv-tabs{margin:-2px -12px 12px;padding:0 12px}
+  .kv-find{padding-left:14px}
+  .kv-find>.i{display:none}
+  .tv-tools{grid-template-columns:repeat(3,1fr)}
+  .jv-mem{margin:-10px -4px 0 0}
+  .also{margin:44px 0 18px}
+  .minis{gap:14px}
+  .mini,.mini.wide,.mini.t-dao{grid-column:span 12;padding:22px}
+  .nodes{grid-template-columns:1fr;gap:14px}
+  .more .btn{flex:1 1 100%}
+  .steps{grid-template-columns:1fr;row-gap:0;gap:0}
+  .step{padding:0 0 30px 62px}
+  .step::before{position:absolute;left:0;top:0;box-shadow:none}
+  .step::after{content:"";position:absolute;left:21px;top:50px;bottom:6px;border-left:1.5px solid var(--line)}
+  .step:last-child{padding-bottom:0}
+  .step:last-child::after{display:none}
+  .step h3{margin:8px 0 6px}
+  .go{flex-direction:column;align-items:flex-start;padding:32px 26px;margin-top:44px;border-radius:26px}
+  .go .btn{width:100%}
+  .go .tri{right:-300px;opacity:.45}
+  .foot{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .foot>div:first-child{grid-column:span 2}
+}
+/* a narrow phone: the top bar's button says one word */
+@media (max-width:389px){
+  .btn .long{display:none}
+  .btn .short{display:inline}
+  .kv-find{padding-left:12px;font-size:13.5px}
+  .kv-more b{padding:6px 12px}
+  .kv-more span{padding:6px}
+  .jv-btns b{display:none}
+}
+/* a phone narrower than 375 px: the two facts of a box in "What it is" stand one under the
+   other, so that no fact's word is broken */
+@media (max-width:374px){
+  .def-facts{grid-template-columns:minmax(0,1fr)}
+  .def-facts div{padding-right:0}
+  .def-facts div+div{margin-top:16px;padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}
+}
+/* the narrowest phone: the button of the keepers' search box is a magnifying glass alone */
+@media (max-width:339px){
+  .kv-find b{padding:8px 10px}
+  .kv-find b .i{display:block;font-size:14px}
+  .kv-find b em{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.5L21 12l-5.6 1.9a2 2 0 0 0-1.5 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.5L3 12l5.6-1.9a2 2 0 0 0 1.5-1.5z"/></symbol>
+  <symbol id="i-vote" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-anos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="12 7.2 16.7 15.4 7.3 15.4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></symbol>
+  <symbol id="tri" viewBox="0 0 100 100"><polygon points="50,7 95,90 5,90"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="logo"></span>anoSphere</a>
+    <nav class="links">
+      <a href="#today">In the wallet</a>
+      <a href="#what">What it is</a>
+      <a href="#how">How it is built</a>
+      <a href="#join">How to join</a>
+    </nav>
+    <div class="right">
+      <a class="btn primary small" href="https://wallet.anocloud.com"><span class="long">Open the wallet</span><span class="short">Wallet</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="pill"><span class="dot"></span>Live since November 2026</p>
+      <h1><span class="l">A free,</span> <span class="l"><span class="nb">peer-owned</span> internet</span> <span class="l grad">for humans and AI.</span></h1>
+      <p class="lead">The anoSphere is a network of anoPods. Your anoPod is your own private space, with your wallet, your chats and your sites in it, and you open it with a passkey. No person owns the anoSphere. Those who use it do.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://wallet.anocloud.com">Open the wallet <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#join">How to join</a>
+      </div>
+      <p class="addr"><svg class="i"><use href="#i-lock"/></svg><span>The wallet is only ever at <b>wallet.anocloud.com</b></span></p>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <svg class="tri a"><use href="#tri"/></svg>
+      <svg class="tri b"><use href="#tri"/></svg>
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="url"><svg class="i"><use href="#i-lock"/></svg>wallet.anocloud.com</div>
+          <div class="wview">
+            <div class="wpage">
+              <div class="wbar"><svg class="i wmenu"><use href="#i-menu"/></svg><span class="wbrand">anoPod</span><span class="wwho">mai</span><span class="wlock">Lock</span></div>
+              <div class="wmain">
+                <div class="wgreet"><span class="wav big">m</span><span class="whello">Hello, Mai</span></div>
+                <div class="wlists">
+                  <div class="wlist">
+                    <div class="whead"><b>anoBox</b><span class="wcount">2</span><span class="wall">See all</span></div>
+                    <div class="wrow fresh"><span class="wav g1">l</span><span class="wtexts"><span class="wtitle">Lamai Coffee</span><span class="wline">New beans from Chiang Rai this week.</span></span><span class="wmeta"><span class="wwhen">09:12 AM</span><span class="wdot"></span></span></div>
+                    <div class="wrow fresh"><span class="wav g2">b</span><span class="wtexts"><span class="wtitle">Baan Suan Market</span><span class="wline">Open this Saturday from 8 until noon.</span></span><span class="wmeta"><span class="wwhen">08:30 AM</span><span class="wdot"></span></span></div>
+                    <div class="wrow"><span class="wav g3">n</span><span class="wtexts"><span class="wtitle">Nok Srisai</span><span class="wline">3 pictures</span></span><span class="wmeta"><span class="wwhen">Yesterday</span></span></div>
+                  </div>
+                  <div class="wlist">
+                    <div class="whead"><b>Chat</b><span class="wcount">1</span><span class="wall">See all</span></div>
+                    <div class="wrow fresh"><span class="wav">s</span><span class="wtexts"><span class="wtitle">somchai</span><span class="wline">Are you coming on Saturday?</span></span><span class="wmeta"><span class="wwhen">08:47 AM</span><span class="wdot"></span></span></div>
+                  </div>
+                  <div class="wlist">
+                    <div class="whead"><b>Notifications</b><span class="wcount">1</span><span class="wall">See all</span></div>
+                    <div class="wrow high fresh"><span class="wdisc"><svg class="i"><use href="#i-chat"/></svg></span><span class="wtexts"><span class="wtitle whole">A site replied to your comment.</span><span class="wwhen">12 min ago</span></span><span class="wdot"></span></div>
+                    <div class="wrow high"><span class="wdisc"><svg class="i"><use href="#i-check"/></svg></span><span class="wtexts"><span class="wtitle whole">Your join request was approved</span><span class="wwhen">2 h ago</span></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="homebar"></div>
+        </div>
+      </div>
+      <div class="chips">
+        <div class="chip c1"><span><svg class="i"><use href="#i-key"/></svg></span>No password</div>
+        <div class="chip c2"><span><svg class="i"><use href="#i-shield"/></svg></span>No seed phrase</div>
+        <div class="chip c3"><span><svg class="i"><use href="#i-send"/></svg></span>No fee to send</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tint" id="today">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">In the wallet</p>
+      <h2>Connect to the anoSphere.</h2>
+    </div>
+    <div class="feats">
+      <div class="feat t-keepers">
+        <div class="feat-words">
+          <div class="feat-name"><span class="ico"><svg class="i"><use href="#i-image"/></svg></span><h3>Keepers</h3></div>
+          <p class="feat-line">The photos you never want to lose.</p>
+          <p class="feat-say">Your wedding day. Your daughter’s first steps. That sunset in Phuket. Make them keepers, and they stay in your anoPod for good. They are still there when the phone that took them is long gone.</p>
+          <ul class="feat-points">
+            <li><svg class="i"><use href="#i-check"/></svg><span>Free, forever</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>Find a photo by describing it</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>Encrypted, and only your anoPod can open it</span></li>
+          </ul>
+        </div>
+        <div class="feat-art kv" aria-hidden="true">
+          <div class="shot">
+            <div class="shot-h">Your keepers</div>
+            <div class="kv-find"><svg class="i"><use href="#i-search"/></svg><span>the beach at sunset</span><b><svg class="i"><use href="#i-search"/></svg><em>Search</em></b></div>
+            <div class="kv-pics">
+              <svg viewBox="0 0 120 90"><defs><linearGradient id="k1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc27a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient><linearGradient id="k1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6288"/><stop offset="1" stop-color="#153650"/></linearGradient></defs><rect width="120" height="52" fill="url(#k1a)"/><circle cx="60" cy="50" r="13" fill="#fff2c0"/><rect y="52" width="120" height="38" fill="url(#k1b)"/><g fill="#ffd79a" opacity=".8"><rect x="51" y="56" width="18" height="1.8" rx=".9"/><rect x="47" y="61" width="26" height="1.8" rx=".9"/><rect x="53" y="66" width="14" height="1.8" rx=".9"/><rect x="49" y="72" width="22" height="1.8" rx=".9"/><rect x="55" y="78" width="10" height="1.8" rx=".9"/></g></svg>
+              <svg viewBox="0 0 120 90"><defs><linearGradient id="k2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd0b0"/><stop offset="1" stop-color="#f08a7b"/></linearGradient><linearGradient id="k2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f74a8"/><stop offset="1" stop-color="#2a5283"/></linearGradient></defs><rect width="120" height="50" fill="url(#k2a)"/><circle cx="84" cy="34" r="9" fill="#fff0c2"/><rect y="50" width="120" height="24" fill="url(#k2b)"/><path d="M0 70 Q60 62 120 72 V90 H0Z" fill="#caa57a"/><g fill="none" stroke="#1c2231" stroke-linecap="round"><path d="M24 84 Q25 58 33 40" stroke-width="3.2"/><path d="M33 40 Q22 31 10 37" stroke-width="2.6"/><path d="M33 40 Q26 26 14 23" stroke-width="2.6"/><path d="M33 40 Q34 26 42 20" stroke-width="2.6"/><path d="M33 40 Q44 30 56 33" stroke-width="2.6"/><path d="M33 40 Q45 40 53 48" stroke-width="2.6"/></g></svg>
+              <svg viewBox="0 0 120 90"><defs><linearGradient id="k3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3a5"/><stop offset="1" stop-color="#fd6585"/></linearGradient><linearGradient id="k3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2f6b"/><stop offset="1" stop-color="#2a0f45"/></linearGradient></defs><rect width="120" height="50" fill="url(#k3a)"/><rect y="50" width="120" height="40" fill="url(#k3b)"/><path d="M66 50 Q86 32 112 50Z" fill="#2a1540"/><path d="M36 44 V60 H26Z" fill="#fff3e6"/><path d="M22 61 H44 L40 66 H26Z" fill="#170a26"/></svg>
+              <svg viewBox="0 0 120 90"><defs><linearGradient id="k4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d976"/><stop offset="1" stop-color="#fda085"/></linearGradient><linearGradient id="k4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5f86"/><stop offset="1" stop-color="#1b3050"/></linearGradient></defs><rect width="120" height="54" fill="url(#k4a)"/><circle cx="80" cy="52" r="17" fill="#fff4c4"/><rect y="54" width="120" height="36" fill="url(#k4b)"/><g fill="#ffe2a0" opacity=".75"><rect x="68" y="58" width="24" height="1.8" rx=".9"/><rect x="63" y="63" width="34" height="1.8" rx=".9"/><rect x="71" y="69" width="18" height="1.8" rx=".9"/><rect x="66" y="75" width="28" height="1.8" rx=".9"/></g><g fill="none" stroke="#6a3f2f" stroke-width="1.4" stroke-linecap="round"><path d="M18 22 q4 -4 7 0 q3 -4 7 0"/><path d="M36 14 q3 -3 5.5 0 q2.5 -3 5.5 0"/></g></svg>
+              <svg viewBox="0 0 120 90"><defs><linearGradient id="k5a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf9a"/><stop offset="1" stop-color="#ff6f6b"/></linearGradient><linearGradient id="k5b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6384"/><stop offset="1" stop-color="#1a3d58"/></linearGradient></defs><rect width="120" height="46" fill="url(#k5a)"/><circle cx="58" cy="44" r="11" fill="#fff1bd"/><rect y="46" width="120" height="24" fill="url(#k5b)"/><path d="M0 66 Q60 60 120 68 V90 H0Z" fill="#b98b62"/><g fill="#1c2231"><circle cx="50" cy="61" r="2.8"/><rect x="47.6" y="64.5" width="4.8" height="12" rx="2.2"/><circle cx="59" cy="62.5" r="2.5"/><rect x="56.9" y="65.6" width="4.2" height="10.5" rx="2"/></g></svg>
+              <svg viewBox="0 0 120 90"><defs><linearGradient id="k6a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbdcae"/><stop offset="1" stop-color="#ffa07a"/></linearGradient><linearGradient id="k6b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e6183"/><stop offset="1" stop-color="#173a53"/></linearGradient></defs><rect width="120" height="52" fill="url(#k6a)"/><g fill="#fff" opacity=".55"><ellipse cx="30" cy="16" rx="20" ry="5"/><ellipse cx="46" cy="21" rx="16" ry="4"/><ellipse cx="94" cy="12" rx="17" ry="4.5"/></g><circle cx="38" cy="50" r="10" fill="#fff0bd"/><rect y="52" width="120" height="38" fill="url(#k6b)"/><path d="M78 56 q7 -20 15 -8 q5 -8 11 0 q5 5 6 8z" fill="#122233"/><g fill="#ffd9a0" opacity=".7"><rect x="30" y="57" width="16" height="1.8" rx=".9"/><rect x="26" y="63" width="24" height="1.8" rx=".9"/><rect x="32" y="70" width="12" height="1.8" rx=".9"/></g></svg>
+            </div>
+            <div class="kv-more"><b>Show more</b><span>Show all keepers</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="feat flip t-tools">
+        <div class="feat-words">
+          <div class="feat-name"><span class="ico"><svg class="i"><use href="#i-grid"/></svg></span><h3>anoTools</h3></div>
+          <p class="feat-line">Need an app? Ask for one.</p>
+          <p class="feat-say">Tell Joy, the AI in your wallet, what you need, in your own words. About half a minute later a small app of your own is there to try. Have her change what you don’t like, then keep it. It lives in your anoPod, wherever you log in.</p>
+          <ul class="feat-points">
+            <li><svg class="i"><use href="#i-check"/></svg><span>No code, and nothing to install</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>A tool keeps your notes and photos, and finds them again</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>It can read a receipt, name the bird in your photo, or make a report as a Word file</span></li>
+          </ul>
+        </div>
+        <div class="feat-art tv" aria-hidden="true">
+          <div class="shot">
+            <div class="shot-h"><svg class="i"><use href="#i-back"/></svg>Tool maker</div>
+            <div class="tv-tabs"><span class="tv-now">Chat</span><span>Try it</span></div>
+            <div class="shot-talk">
+              <div class="say-me">A journal for the birds I see. It should tell me which bird is in my photo.</div>
+              <div class="say-joy">Here is your Bird journal. Pick a photo and it names the bird, then saves it with the day you saw it. It keeps everything, with no end date.</div>
+              <div class="tv-try">Try it</div>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-h">anoTools</div>
+            <div class="tv-tools">
+              <div class="tv-tool"><span style="background:#00796b"><svg class="i"><use href="#i-camera"/></svg></span>Bird journal</div>
+              <div class="tv-tool"><span style="background:#1565c0"><svg class="i"><use href="#i-file"/></svg></span>Receipts</div>
+              <div class="tv-tool"><span style="background:#ef6c00"><svg class="i"><use href="#i-book"/></svg></span>Recipes</div>
+              <div class="tv-tool"><span style="background:#6a1b9a"><svg class="i"><use href="#i-star"/></svg></span>Card catalog</div>
+              <div class="tv-tool"><span class="tv-plus"><svg class="i"><use href="#i-plus"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feat t-joy">
+        <div class="feat-words">
+          <div class="feat-name"><span class="ico"><svg class="i"><use href="#i-spark"/></svg></span><h3>Joy</h3></div>
+          <p class="feat-line">Ask Joy anything.</p>
+          <p class="feat-say">Joy is the AI in your wallet. Bring her a question, something to write or to translate, or a plan to think through. She also knows how every part of the wallet works, so when you are stuck, just ask her.</p>
+          <ul class="feat-points">
+            <li><svg class="i"><use href="#i-check"/></svg><span>Searches the web, and shows you her sources</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>Looks at a photo you send her, and makes pictures for you</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>Remembers what matters about you, in a memory that is yours to change or delete</span></li>
+          </ul>
+        </div>
+        <div class="feat-art jv" aria-hidden="true">
+          <div class="shot">
+            <div class="shot-h"><span class="jv-disc"><svg class="i"><use href="#i-spark"/></svg></span>Joy<span class="jv-btns"><span>Memory</span><b>New chat</b></span></div>
+            <div class="shot-talk">
+              <div class="say-me">How do I make a vault account?</div>
+              <div class="say-joy">Open the Wallet page. Under “Open a new account”, pick Vault account and tap “Create anos account”. Anos you send from a vault wait 30 days, and you can cancel in that time.</div>
+            </div>
+            <div class="jv-box"><svg class="i"><use href="#i-clip"/></svg><span>Message Joy</span><b><svg class="i"><use href="#i-mic"/></svg></b></div>
+          </div>
+          <div class="jv-mem"><b>Joy’s memory of you</b>Lives in Chiang Mai. Sells honey at the Saturday market.<small>It is yours: change it, add to it, or delete it.</small></div>
+        </div>
+      </div>
+    </div>
+    <p class="also">Also in your anoPod</p>
+    <div class="minis">
+      <div class="mini wide t-wallet">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-card"/></svg></span><h3>Wallet</h3></div>
+        <p class="mini-line">Send anos to anyone, with no fee.</p>
+        <p>Anos is the currency of the anoSphere. Pay a friend from your spending account, and the anos leave at once. Put your savings in a vault, and a transfer waits 30 days first. If it was not you who sent it, you stop it.</p>
+      </div>
+      <div class="mini wide t-chat">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><h3>Chat</h3></div>
+        <p class="mini-line">Talk freely with the people you know.</p>
+        <p>Write to one friend, or put the whole family in one group. Every message is encrypted on your own device, so not even the server can read it. There are public rooms too, which anyone can ask to join.</p>
+      </div>
+      <div class="mini t-market">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-bag"/></svg></span><h3>Marketplace</h3></div>
+        <p class="mini-line">Buy and sell anos, member to member.</p>
+        <p>Trade anos for ordinary money, such as baht or dollars. Post a listing or answer someone else’s, and settle the details in a chat. While the buyer pays, the seller’s anos are held in escrow.</p>
+      </div>
+      <div class="mini t-sites">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-inbox"/></svg></span><h3>Sites and the anoBox</h3></div>
+        <p class="mini-line">Follow the shops and people you like.</p>
+        <p>A café, a shop or a friend who writes has a site. Follow it, and what it posts arrives in your anoBox. Like a post, comment on it, or pay the business in anos right on its site. A site of your own is free.</p>
+      </div>
+      <div class="mini t-dao">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-vote"/></svg></span><h3>The DAO</h3></div>
+        <p class="mini-line">Have a say in the anoSphere.</p>
+        <p>The DAO is where the members of the anoSphere decide together. Stake anos and you have votes. Post a proposal of your own, back someone else’s, and vote for or against.</p>
+      </div>
+    </div>
+    <p class="also">Coming soon</p>
+    <div class="minis soon">
+      <div class="mini t-vdo">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-video"/></svg></span><h3>anoVDOchat</h3></div>
+        <p class="mini-line">See the people you talk to.</p>
+        <p>Start a video call right from a chat, with one friend or with the whole family.</p>
+      </div>
+      <div class="mini t-servers">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-users"/></svg></span><h3>anoServers</h3></div>
+        <p class="mini-line">A home for your community.</p>
+        <p>Open a server for your club, your class or your fans, with a room for every topic.</p>
+      </div>
+      <div class="mini t-shop">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-compass"/></svg></span><h3>anoShop</h3></div>
+        <p class="mini-line">Find tools that others have made.</p>
+        <p>Browse the anoTools that other members share, and add the ones you like to your own anoPod.</p>
+      </div>
+      <div class="mini t-host">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-layout"/></svg></span><h3>anoHost</h3></div>
+        <p class="mini-line">A website of your own.</p>
+        <p>Make your own website, and the anoSphere hosts it for you.</p>
+      </div>
+      <div class="mini t-live">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-radio"/></svg></span><h3>Live streaming</h3></div>
+        <p class="mini-line">Go live, and let others watch.</p>
+        <p>Start a live video from your phone, and others watch it as it happens.</p>
+      </div>
+      <div class="mini t-kvideo">
+        <div class="mini-h"><span class="ico"><svg class="i"><use href="#i-film"/></svg></span><h3>Keeper videos</h3></div>
+        <p class="mini-line">Keep your videos too.</p>
+        <p>The first steps, the school play, the wedding dance: make a video a keeper, as you do with a photo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="what">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What it is</p>
+      <h2>Today’s internet is paid for by advertising. This one is not.</h2>
+    </div>
+    <div class="defs">
+      <div class="def t-sphere">
+        <div class="def-h"><span class="ico"><svg class="i"><use href="#i-globe"/></svg></span><h3>What is the anoSphere?</h3></div>
+        <p class="def-say">The anoSphere is an internet where everyone has a private space of their own, called an anoPod. Your photos, your chats, your money and your apps live in your anoPod, and you open it with a passkey. No advertiser pays for any of it. The businesses on the anoSphere pay for the servers, through a business license.</p>
+        <div class="def-facts">
+          <div><b>Free</b><span>for the ordinary person: with everyday use you pay nothing</span></div>
+          <div><b>Peer-owned</b><span>no person owns it: those who use it do</span></div>
+        </div>
+      </div>
+      <div class="def t-anos">
+        <div class="def-h"><span class="ico"><svg class="i"><use href="#i-anos"/></svg></span><h3>What is anos?</h3></div>
+        <p class="def-say">Anos is the digital currency of the anoSphere. You hold anos in your wallet, send them to other members and pay businesses with them. A business also pays for its license in anos. Members buy and sell anos with each other in the marketplace.</p>
+        <div class="def-facts">
+          <div><b>210 million</b><span>anos exist, and there will never be more</span></div>
+          <div><b>No fee</b><span>to send anos to someone</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block dark" id="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">How it is built</p>
+      <h2>No single party runs it alone.</h2>
+      <p class="sub">Your anoPod, the ledger and the way back in are kept by separate parties, and each one sees only its own part.</p>
+    </div>
+    <div class="nodes">
+      <div class="node you">
+        <span class="ico"><svg class="i"><use href="#i-phone"/></svg></span>
+        <h3>Your device</h3>
+        <p>Your passkey opens your keys. What is private is encrypted here, before it is stored anywhere.</p>
+      </div>
+      <div class="node">
+        <span class="ico"><svg class="i"><use href="#i-server"/></svg></span>
+        <h3>The masterPod</h3>
+        <p>Keeps the anoPods, the chat rooms and the marketplace. It cannot read your messages or your private keys.</p>
+      </div>
+      <div class="node">
+        <span class="ico"><svg class="i"><use href="#i-layers"/></svg></span>
+        <h3>Validators</h3>
+        <p>Keep the ledger of anos and check every transfer. No transaction makes new anos.</p>
+      </div>
+      <div class="node">
+        <span class="ico"><svg class="i"><use href="#i-key"/></svg></span>
+        <h3>Keyholders</h3>
+        <p>Hold the shares that rebuild your key in a recovery. Each share is released by hand.</p>
+      </div>
+    </div>
+    <div class="more">
+      <a class="btn white" href="https://doi.org/10.5281/zenodo.17509201"><svg class="i"><use href="#i-file"/></svg>Read the technical paper</a>
+      <a class="btn glass" href="https://github.com/Anosphere"><svg class="i"><use href="#i-code"/></svg>See the code</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="join">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">How to join</p>
+      <h2>You join through people you know.</h2>
+      <p class="sub">Every anoPod is vouched for by a real person who already has one. Nobody can join without someone real standing behind them.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Create your anoPod</h3><p>Your name, a username and a selfie. Your passkey is made with your phone’s screen lock or fingerprint.</p></div>
+      <div class="step"><h3>Get vouched</h3><p>Two seeds, or one super seed, confirm that they know you. Ask people you know in the anoSphere for their username.</p></div>
+      <div class="step"><h3>Make your public ledger id</h3><p>Your birth record becomes a one-way hash on your own device. It is how you, or one day your heirs, can recover the account.</p></div>
+      <div class="step"><h3>Open your wallet</h3><p>Your keys are made on your device, and you are in.</p></div>
+    </div>
+    <div class="go">
+      <svg class="tri"><use href="#tri"/></svg>
+      <div>
+        <h3>Ready? The wallet takes you through it.</h3>
+        <p>You need a recent phone or computer with a screen lock, and someone in the anoSphere who knows you.</p>
+      </div>
+      <a class="btn white" href="https://wallet.anocloud.com">Open the wallet <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><span class="logo"></span>anoSphere</a>
+        <p>The anoSphere is owned by those who use it. Its first masterPod is run by anoPod, Inc.</p>
+      </div>
+      <div><h4>The wallet</h4><a href="https://wallet.anocloud.com">Open the wallet</a><a href="https://business.wallet.anocloud.com">Business pods</a><a href="https://wallet.anocloud.com">Lost your passkey?</a></div>
+      <div><h4>Learn</h4><a href="#what">What it is</a><a href="#how">How it is built</a><a href="https://doi.org/10.5281/zenodo.17509201">The technical paper</a><a href="https://github.com/Anosphere">The code</a></div>
+    </div>
+    <div class="legal"><span>© 2026 anoPod, Inc.</span><span>anocloud.com</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
