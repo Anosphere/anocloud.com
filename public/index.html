@@ -3,7 +3,8 @@
   anocloud.com, the public page of the anoSphere: what the anoSphere is, what is in the
   wallet, and how to join. The wallet itself is only ever at https://wallet.anocloud.com.
   One file: it runs no script and loads nothing from another server. The wallet screens on
-  this page are drawings with made-up content.
+  this page are drawings with made-up content. Its foot leads to the wallet's Terms of Service
+  and Privacy Policy, which are the two other pages of the site.
   This file is public/index.html of https://github.com/Anosphere/anocloud.com.
 -->
 <html lang="en">
@@ -269,6 +270,9 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;font-size:14.5px;col
 .foot a:not(.brand){display:block;text-decoration:none;color:var(--muted);padding:4px 0}
 .foot a:not(.brand):hover{color:var(--azure)}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--faint)}
+.legal .docs{display:flex;flex-wrap:wrap;gap:6px 22px}
+.legal a{color:var(--muted);text-decoration:none}
+.legal a:hover{color:var(--azure)}
 
 /* a tablet */
 @media (max-width:1040px){
@@ -750,7 +754,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;font-size:14.5px;col
       <div><h4>The wallet</h4><a href="https://wallet.anocloud.com">Open the wallet</a><a href="https://business.wallet.anocloud.com">Business pods</a><a href="https://wallet.anocloud.com">Lost your passkey?</a></div>
       <div><h4>Learn</h4><a href="#what">What it is</a><a href="#how">How it is built</a><a href="https://doi.org/10.5281/zenodo.17509201">The technical paper</a><a href="https://github.com/Anosphere">The code</a></div>
     </div>
-    <div class="legal"><span>© 2026 anoPod, Inc.</span><span>anocloud.com</span></div>
+    <div class="legal"><span>© 2026 anoPod, Inc.</span><span class="docs"><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a></span><span>anocloud.com</span></div>
   </div>
 </footer>
 
