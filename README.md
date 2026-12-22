@@ -1,10 +1,11 @@
 # anocloud.com
 
-The public site of the anoSphere, https://anocloud.com: one page that says what the anoSphere is, what is in the wallet and how to join, and that leads to the wallet. The wallet itself is only ever at https://wallet.anocloud.com.
+The public site of the anoSphere, https://anocloud.com: one page that says what the anoSphere is, what is in the wallet and how to join, and that leads to the wallet. Two more pages hold the wallet's Terms of Service and its Privacy Policy, at https://anocloud.com/terms/ and https://anocloud.com/privacy/: the wallet links to them, and so does the foot of the first page. The wallet itself is only ever at https://wallet.anocloud.com.
 
 ## What is here
 
 - `public/index.html`: the page. It is one file, with its style rules and its logo inside it. It runs no script and loads nothing from another server. The wallet screens on it are drawings with made-up content.
+- `public/terms/index.html` and `public/privacy/index.html`: the wallet's Terms of Service and its Privacy Policy. Each is one file like the page, with its style rules and the logo inside it, and it runs no script and loads nothing from another server. A document's words are changed in its file. The date under its title is the date from which it is in force. The two documents carry one date: a change of either document gets a new date on both pages.
 - `public/favicon.ico`: the icon that a browser shows in its tab. It is the wallet's own icon.
 - `deploy/nginx/anocloud.conf`: nginx's settings for the site, for the two wallet servers. The comment at its top says what each part is for.
 - `scripts/install-system-files.sh`: puts those settings in place on a wallet server.
